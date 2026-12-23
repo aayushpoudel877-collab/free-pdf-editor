@@ -97,7 +97,7 @@ const openFiles = guard(async list => {
   document.title = `${name} – Free PDF Editor`
   ops = []; undone = []; dirty = info.fresh
   opened = true
-  $("start").hidden = true
+  $("start").hidden = $("about").hidden = true
   for (const id of ["tools", "view", "scan"]) $(id).hidden = false
   $("save").disabled = false
   $("readall").hidden = info.sizes.length < 2
@@ -215,7 +215,7 @@ function refresh() {
   const p = currentPage()
   $("read").disabled = $("readall").disabled = !!reading
   const bare = p?.data && !p.data.lines.length
-  $("read").textContent = bare ? "Read this scan" : "Read pictures on this page"
+  $("read").textContent = bare ? "Read this scan" : "Read pictures"
 }
 
 function drag(e, p, l, b) {

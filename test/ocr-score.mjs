@@ -1,11 +1,11 @@
 // Word recall of the OCR on images with known text: node test/ocr-score.mjs <image> <text file> [lang]
 import { readFileSync } from "node:fs"
 import { availableParallelism } from "node:os"
-import { loader } from "./node.mjs"
+import { core, loader } from "./node.mjs"
 import * as runtime from "onnxruntime-web"
 import { open } from "../lib/engine.mjs"
 import { setup, recognise } from "../lib/ocr.mjs"
-setup({ runtime, loader, threads: Math.min(4, availableParallelism()) })
+setup({ runtime, loader, core, threads: Math.min(4, availableParallelism()) })
 const words = s => s.normalize("NFKC").toLowerCase().match(/[\p{L}\p{M}\p{N}]+/gu) ?? []
 const [image, truth, lang = "latin"] = process.argv.slice(2)
 const ed = await open([new Uint8Array(readFileSync(image))], { loader })

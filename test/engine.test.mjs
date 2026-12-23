@@ -1,8 +1,9 @@
+import { vote } from "../lib/nepali.mjs"
 import test from "node:test"
 import assert from "node:assert/strict"
 import * as runtime from "onnxruntime-web"
 import * as mupdf from "../vendor/mupdf/mupdf.js"
-import { loader } from "./node.mjs"
+import { core, loader } from "./node.mjs"
 import { open } from "../lib/engine.mjs"
 import { setup, recognise } from "../lib/ocr.mjs"
 
@@ -64,6 +65,13 @@ test("Nepali text can be edited", async () => {
   assert.equal(find(await reopen(ed), "नेपाल").text, NEPALI.replace("सुन्दर", "विशाल"))
 })
 
+test("Nepali letters with marks below them read back without extra spaces", async () => {
+  const text = "कृष्ण उत्कृष्ठ कृषि पृथ्वी हृदय राष्ट्रिय गर्छन् विद्यार्थीहरूले वनजङ्गल"
+  const ed = await open([bytes(blank())], { loader })
+  await ed.apply({ type: "add", page: 0, x: 40, y: 500, text, style: { family: "nepali", bold: false, italic: false, size: 11, color: black } })
+  assert.ok(ed.lines(0).some(l => l.text === text))
+})
+
 test("undo and redo, and the saved file matches the screen", async () => {
   const ed = await sample(), start = texts(ed)
   await ed.apply({ type: "edit", page: 0, line: find(ed, "Annual").id, text: "Changed title" })
@@ -103,7 +111,7 @@ for (const { lang, find1, swap, family, gone, kept } of [
   { lang: "nepali", find1: "नेपाल", swap: "नेपाल एक राम्रो देश हो", family: "nepali", gone: ["सुन्दर"], kept: ["नेपाल एक", "देश हो"] },
 ])
   test(`a picture becomes an editable PDF (${lang})`, async () => {
-    setup({ runtime, loader, threads: 2 })
+    setup({ runtime, loader, core, threads: 2 })
     const png = (await sample()).doc.loadPage(0).toPixmap(mupdf.Matrix.scale(2.5, 2.5), mupdf.ColorSpace.DeviceRGB, false).asPNG().slice()
     const ed = await open([png], { loader }), pic = ed.picture(0)
     assert.equal(ed.lines(0).length, 0)
@@ -119,3 +127,10 @@ for (const { lang, find1, swap, family, gone, kept } of [
     for (const w of gone) assert.ok(!now.includes(w), now)
     for (const w of kept) assert.ok(now.includes(w), now)
   })
+
+test("the Nepali readers outvote a misread joined letter", () => {
+  const known = new Set(["क्षेत्र", "राष्ट्र", "हो"])
+  assert.deepEqual(vote([["क्षेत", "राष्ट", "हो।"], ["क्षेत्र", "राष्ट्र", "हो", "।"], ["क्षेत्र", "राष्ट", "हो"]], known), ["क्षेत्र", "राष्ट्र", "हो।"])
+  // A word only one reader saw, or a reader that saw nothing, must not shift the others.
+  assert.deepEqual(vote([["हो", "राष्ट्र"], ["हो", "क", "राष्ट्र"], []], known), ["हो", "राष्ट्र"])
+})

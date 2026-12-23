@@ -8,6 +8,7 @@ setup({
     if (!r.ok) throw new Error("The text reader could not be downloaded. Check your connection and try again.")
     return new Uint8Array(await r.arrayBuffer())
   },
+  core: async () => (await import("./vendor/tesseract/tesseract-core-simd-lstm.mjs")).default, // only for Nepali
   threads: self.crossOriginIsolated ? Math.min(8, Math.max(1, navigator.hardwareConcurrency >> 1)) : 1,
 })
 onmessage = async ({ data: { id, image, lang } }) => {

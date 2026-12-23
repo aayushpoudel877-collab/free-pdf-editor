@@ -1,0 +1,17 @@
+# Free PDF Editor
+
+> A free web app that edits the existing text in PDFs, and reads scans and photos (JPG, PNG, scanned PDF) so their text can be edited too. It runs in the browser: files are never uploaded, and there is no account, watermark or set size limit. Open source, AGPL-3.0.
+
+## Pages
+- [Editor](https://free-pdf-editor-lemon.vercel.app/): open a file and edit it
+- [Nepali OCR](https://free-pdf-editor-lemon.vercel.app/nepali-ocr): reading printed Nepali, with accuracy figures
+- [Source code and test results](https://github.com/aayushpoudel877-collab/free-pdf-editor)
+
+## Questions
+- Is it really free? Yes. There is no price, trial, account or watermark, and you can save as many files as you like. The code is open source under the AGPL-3.0 licence.
+- Is there a file size limit? No limit is set. Your device's memory is the only limit. In testing, a 110 MB PDF opened, took an edit and saved.
+- Are my files uploaded? No. The editor runs inside your browser, and your file stays on your device. The page's security policy also blocks it from sending data to other sites.
+- Will my PDF keep its layout? Yes, in nearly every test. We changed text 217 times in 80 everyday PDFs, and 99.1% of the edits left the rest of the page exactly as it was. If a line can't be changed safely, the editor says so and leaves it alone.
+- Can I edit a scanned PDF or a photo? Yes. Open it and the editor reads the text, then you edit the lines like any others. The old ink is removed and the paper behind it is filled in. On test pages it read 99.7 to 100% of English words correctly in clean scans, and 98.6 to 99.7% in tilted, blurred ones.
+- Which languages can it read? English, other languages in Latin letters, and Nepali. The editor detects which one is on the page. See how it reads Nepali.
+- What can't it do? It can't read handwriting. Arabic, Hebrew and other right-to-left text can be moved or deleted but not rewritten, and most Chinese, Japanese and Korean text can only be changed using letters already in the PDF.

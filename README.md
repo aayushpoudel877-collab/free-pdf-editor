@@ -31,17 +31,19 @@ Words read correctly from pictures:
 | Pages | Clean scan | Uneven, tilted, blurred photo |
 |---|---|---|
 | English, 4 pages, 3,012 words | 99.7–100% | 98.6–99.7% |
-| Nepali, 1 page, 97 words | 88.7% | 81.4% |
+| Nepali, 8 pages in 8 fonts, 1,336 words | 94.2% | 92.4% |
+
+The Nepali text was kept apart while the reader was being built. On the same pages, version 1.0 read 76.9% and 65.6%. Most of the remaining errors are in two of the eight fonts (Hind and Poppins) and one handwriting-style font (Kalam).
 
 The photos were made by distorting clean pages. Real phone photos can be better or worse. A page takes about 10 seconds to read on a recent laptop.
 
 ## What it can't do yet
 
-- Nepali reading makes mistakes in joined letters such as ष्ठ and र्छ. Check the text after reading.
+- Nepali reading still gets about 2 letters in 100 wrong. Check the text after reading.
 - Nepali PDFs made with old fonts such as Preeti store Latin letters behind the Nepali shapes, so the text shows up as Latin when you click it.
 - Chinese, Japanese and Korean text can only be edited with letters the PDF's own font already contains.
 - Right-to-left and vertical text can be moved or deleted but not rewritten.
-- Text that was converted to drawn shapes is not text any more. Use "Read pictures on this page" to add new text over it.
+- Text that was converted to drawn shapes is not text any more. Use "Read pictures" to add new text over it.
 - Handwriting is not supported.
 - If a line can't be changed safely, the editor says so and leaves it alone.
 
@@ -75,13 +77,14 @@ node test/corpus.mjs path/to/folder
 - `lib/engine.mjs` reads pages, lays out changed lines and writes them back
 - `lib/strip.mjs` removes single letters from a page's drawing instructions
 - `lib/scan.mjs` removes and moves ink in scans, and finds a matching font
-- `lib/ocr.mjs` finds and reads lines in pictures
+- `lib/ocr.mjs` finds and reads lines in pictures, and detects the language and which way up the page is
+- `lib/nepali.mjs` has three readers vote on each Nepali word
 - `main.js` is the interface
 
-PDF work is done by [MuPDF](https://mupdf.com), text recognition by [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) models on [ONNX Runtime](https://onnxruntime.ai), and Nepali letter shaping by [HarfBuzz](https://harfbuzz.github.io). The models are used as published; none were trained for this project.
+PDF work is done by [MuPDF](https://mupdf.com), text recognition by [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) models on [ONNX Runtime](https://onnxruntime.ai), with [Tesseract](https://github.com/tesseract-ocr/tesseract) and its Nepali word list checking Nepali, and Nepali letter shaping by [HarfBuzz](https://harfbuzz.github.io). The models are used as published; none were trained for this project.
 
 ## Licence
 
 AGPL-3.0, because MuPDF is. If you run a changed version on a public site, you must publish your changes too.
 
-ONNX Runtime and HarfBuzz are MIT, the PaddleOCR models are Apache 2.0, and the fonts are under the SIL Open Font License. Each licence is in the folder next to its files.
+ONNX Runtime and HarfBuzz are MIT, the PaddleOCR models, Tesseract and its models and word list are Apache 2.0, and the fonts are under the SIL Open Font License. Each licence is in the folder next to its files.

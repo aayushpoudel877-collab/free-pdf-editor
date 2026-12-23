@@ -3,10 +3,122 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free PDF Editor</title>
-<meta name="description" content="Change the text in any PDF, scan or photo. Free, no account, no size limit, and your file never leaves your device.">
+<title>Free PDF Editor: change text in PDFs and scans online</title>
+<meta name="description" content="Edit the text already in a PDF, scan or photo, free in your browser. No account, watermark or size limit, and your file never leaves your device.">
+<link rel="canonical" href="https://free-pdf-editor-lemon.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Free PDF Editor">
+<meta property="og:title" content="Free PDF Editor: change text in PDFs and scans online">
+<meta property="og:description" content="Edit the text already in a PDF, scan or photo, free in your browser. No account, watermark or size limit, and your file never leaves your device.">
+<meta property="og:url" content="https://free-pdf-editor-lemon.vercel.app/">
+<meta property="og:image" content="https://free-pdf-editor-lemon.vercel.app/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Free PDF Editor. Change the text in any PDF, scan or photo.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#24513f">
-<link rel="icon" href="icon.svg">
+<link rel="icon" href="/icon.svg">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://free-pdf-editor-lemon.vercel.app/#site",
+   "name": "Free PDF Editor",
+   "url": "https://free-pdf-editor-lemon.vercel.app/"
+  },
+  {
+   "@type": "WebApplication",
+   "@id": "https://free-pdf-editor-lemon.vercel.app/#app",
+   "name": "Free PDF Editor",
+   "url": "https://free-pdf-editor-lemon.vercel.app/",
+   "image": "https://free-pdf-editor-lemon.vercel.app/share.png",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Any, in a web browser",
+   "browserRequirements": "Requires JavaScript and WebAssembly",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+   "sameAs": "https://github.com/aayushpoudel877-collab/free-pdf-editor",
+   "description": "Edits the existing text in PDFs, and reads scans and photos so their text can be edited too. Runs in the browser without uploading the file.",
+   "featureList": [
+    "Edit existing text in a PDF",
+    "Add text anywhere on a page",
+    "Turn a JPG, PNG or scanned PDF into an editable PDF",
+    "Read English and Nepali scans",
+    "Move, restyle and delete lines",
+    "Fill in form fields"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is it really free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. There is no price, trial, account or watermark, and you can save as many files as you like. The code is open source under the AGPL-3.0 licence."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is there a file size limit?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No limit is set. Your device's memory is the only limit. In testing, a 110 MB PDF opened, took an edit and saved."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Are my files uploaded?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The editor runs inside your browser, and your file stays on your device. The page's security policy also blocks it from sending data to other sites."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Will my PDF keep its layout?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, in nearly every test. We changed text 217 times in 80 everyday PDFs, and 99.1% of the edits left the rest of the page exactly as it was. If a line can't be changed safely, the editor says so and leaves it alone."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I edit a scanned PDF or a photo?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Open it and the editor reads the text, then you edit the lines like any others. The old ink is removed and the paper behind it is filled in. On test pages it read 99.7 to 100% of English words correctly in clean scans, and 98.6 to 99.7% in tilted, blurred ones."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which languages can it read?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "English, other languages in Latin letters, and Nepali. The editor detects which one is on the page. See how it reads Nepali."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What can't it do?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It can't read handwriting. Arabic, Hebrew and other right-to-left text can be moved or deleted but not rewritten, and most Chinese, Japanese and Korean text can only be changed using letters already in the PDF."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 <link rel="stylesheet" href="style.css">
 <script type="module" src="main.js"></script>
 </head>
@@ -28,6 +140,7 @@
       <option value="mono">Mono (Courier)</option>
       <option value="calibri">Calibri style</option>
       <option value="cambria">Cambria style</option>
+      <option value="nepali">नेपाली (Noto Sans)</option>
     </select>
     <input id="size" type="number" min="2" max="400" step="0.5" aria-label="Size in points">
     <button id="bold" aria-pressed="false" aria-label="Bold"><b>B</b></button>
@@ -37,6 +150,7 @@
   </fieldset>
   <div class="group" id="scan" hidden>
     <select id="lang" aria-label="Language of the scan">
+      <option value="auto">Detect language</option>
       <option value="latin">English and Latin letters</option>
       <option value="nepali">नेपाली (Nepali)</option>
     </select>
@@ -54,13 +168,39 @@
 
 <main id="desk">
   <section id="start">
-    <h1 id="demo" contenteditable="plaintext-only" spellcheck="false" aria-label="Example line you can edit">Click this line and change it.</h1>
+    <h1>Free PDF editor for text, scans and photos</h1>
+    <div id="demo" role="textbox" contenteditable="plaintext-only" spellcheck="false" aria-label="Example line you can edit">Click this line and change it.</div>
     <p>That is how every line in your PDF works here. Scans and photos too, once their text has been read.</p>
     <button id="choose" class="strong big">Open a PDF or picture</button>
     <p class="hint">Or drop files anywhere on this page. Several pictures become one PDF.</p>
     <p class="facts">Your file stays on this device. There is no account, no price, no watermark and no size limit.
     <a href="https://github.com/aayushpoudel877-collab/free-pdf-editor">Source code</a></p>
   </section>
+  <article id="about">
+    <h2>How to edit a PDF</h2>
+    <ol>
+      <li>Open a PDF, JPG or PNG. Scans and photos are read first, which takes about 10 seconds a page.</li>
+      <li>Click a line and type. New letters use the document's own font when it has them, and longer text flows into the next lines.</li>
+      <li>To write somewhere new, such as above a heading, choose Add text and click the spot.</li>
+      <li>Press Save PDF.</li>
+    </ol>
+    <p>You can also drag a line to move it, change its font, size or colour, delete it, undo any step and fill in form fields.</p>
+    <h2>Questions</h2>
+    <h3>Is it really free?</h3>
+    <p>Yes. There is no price, trial, account or watermark, and you can save as many files as you like. The code is open source under the AGPL-3.0 licence.</p>
+    <h3>Is there a file size limit?</h3>
+    <p>No limit is set. Your device's memory is the only limit. In testing, a 110 MB PDF opened, took an edit and saved.</p>
+    <h3>Are my files uploaded?</h3>
+    <p>No. The editor runs inside your browser, and your file stays on your device. The page's security policy also blocks it from sending data to other sites.</p>
+    <h3>Will my PDF keep its layout?</h3>
+    <p>Yes, in nearly every test. We changed text 217 times in 80 everyday PDFs, and 99.1% of the edits left the rest of the page exactly as it was. If a line can't be changed safely, the editor says so and leaves it alone.</p>
+    <h3>Can I edit a scanned PDF or a photo?</h3>
+    <p>Yes. Open it and the editor reads the text, then you edit the lines like any others. The old ink is removed and the paper behind it is filled in. On test pages it read 99.7 to 100% of English words correctly in clean scans, and 98.6 to 99.7% in tilted, blurred ones.</p>
+    <h3>Which languages can it read?</h3>
+    <p>English, other languages in Latin letters, and Nepali. The editor detects which one is on the page. See <a href="/nepali-ocr">how it reads Nepali</a>.</p>
+    <h3>What can't it do?</h3>
+    <p>It can't read handwriting. Arabic, Hebrew and other right-to-left text can be moved or deleted but not rewritten, and most Chinese, Japanese and Korean text can only be changed using letters already in the PDF.</p>
+  </article>
   <div id="pages"></div>
 </main>
 
