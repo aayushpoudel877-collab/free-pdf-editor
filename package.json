@@ -1,0 +1,14 @@
+{
+  "name": "free-pdf-editor",
+  "version": "1.0.0",
+  "description": "Edit PDFs and scans in the browser. Free, no limits, nothing is uploaded.",
+  "type": "module",
+  "license": "AGPL-3.0-or-later",
+  "scripts": {
+    "start": "node serve.mjs",
+    "test": "node --test test/engine.test.mjs"
+  },
+  "devDependencies": {
+    "onnxruntime-web": "1.31.1"
+  }
+}

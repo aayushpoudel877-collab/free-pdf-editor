@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free PDF Editor</title>
+<meta name="description" content="Change the text in any PDF, scan or photo. Free, no account, no size limit, and your file never leaves your device.">
+<meta name="theme-color" content="#24513f">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<header id="bar">
+  <div class="group">
+    <button id="open" class="plain">Open</button>
+    <button id="save" class="strong" disabled>Save PDF</button>
+  </div>
+  <div class="group" id="tools" role="radiogroup" aria-label="Tool" hidden>
+    <button role="radio" aria-checked="true" data-tool="edit" title="Click a line to change it, drag it to move it">Edit text</button>
+    <button role="radio" aria-checked="false" data-tool="add" title="Click anywhere on a page to write there">Add text</button>
+  </div>
+  <fieldset class="group" id="style" aria-label="Text style" hidden disabled>
+    <select id="family" aria-label="Font">
+      <option value="">Original font</option>
+      <option value="sans">Sans (Arial)</option>
+      <option value="serif">Serif (Times)</option>
+      <option value="mono">Mono (Courier)</option>
+      <option value="calibri">Calibri style</option>
+      <option value="cambria">Cambria style</option>
+    </select>
+    <input id="size" type="number" min="2" max="400" step="0.5" aria-label="Size in points">
+    <button id="bold" aria-pressed="false" aria-label="Bold"><b>B</b></button>
+    <button id="italic" aria-pressed="false" aria-label="Italic"><i>I</i></button>
+    <input id="color" type="color" aria-label="Text colour">
+    <button id="remove">Delete line</button>
+  </fieldset>
+  <div class="group" id="scan" hidden>
+    <select id="lang" aria-label="Language of the scan">
+      <option value="latin">English and Latin letters</option>
+      <option value="nepali">नेपाली (Nepali)</option>
+    </select>
+    <button id="read">Read this scan</button>
+    <button id="readall" hidden>Read all pages</button>
+  </div>
+  <div class="group end" id="view" hidden>
+    <button id="undo" disabled title="Undo (Ctrl+Z)">Undo</button>
+    <button id="redo" disabled title="Redo (Ctrl+Y)">Redo</button>
+    <button id="out" aria-label="Zoom out">−</button>
+    <output id="zoom">100%</output>
+    <button id="in" aria-label="Zoom in">+</button>
+  </div>
+</header>
+
+<main id="desk">
+  <section id="start">
+    <h1 id="demo" contenteditable="plaintext-only" spellcheck="false" aria-label="Example line you can edit">Click this line and change it.</h1>
+    <p>That is how every line in your PDF works here. Scans and photos too, once their text has been read.</p>
+    <button id="choose" class="strong big">Open a PDF or picture</button>
+    <p class="hint">Or drop files anywhere on this page. Several pictures become one PDF.</p>
+    <p class="facts">Your file stays on this device. There is no account, no price, no watermark and no size limit.
+    <a href="https://github.com/aayushpoudel877-collab/free-pdf-editor">Source code</a></p>
+  </section>
+  <div id="pages"></div>
+</main>
+
+<div id="toast" role="status" aria-live="polite" hidden><span></span><progress max="1" hidden></progress><button hidden>Stop</button></div>
+<dialog id="ask">
+  <form method="dialog">
+    <label for="password" id="why">This PDF needs a password.</label>
+    <input id="password" type="password" autocomplete="off">
+    <div><button value="no" class="plain" formnovalidate>Cancel</button><button value="yes" class="strong">Open PDF</button></div>
+  </form>
+</dialog>
+<input id="file" type="file" accept="application/pdf,image/jpeg,image/png,.pdf" multiple hidden>
+</body>
+</html>

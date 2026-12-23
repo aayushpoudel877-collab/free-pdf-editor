@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.wasm binary
+*.onnx binary
+*.ttf binary
+*.woff2 binary
+vendor/** -text
+fonts/** -text
+models/** -text
