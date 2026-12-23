@@ -2,7 +2,7 @@
 
 Change the text in a PDF, a scan or a photo of a page. It is free and has no account, watermark or file size limit.
 
-Try it: https://free-pdf-editor-LIVE
+Try it: https://free-pdf-editor-lemon.vercel.app
 
 The whole editor runs in your browser. Your file is never uploaded, and the page's security policy blocks it from sending data to any other site.
 
