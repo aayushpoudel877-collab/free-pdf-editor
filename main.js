@@ -243,9 +243,14 @@ function drag(e, p, l, b) {
 const hex = c => "#" + c.map(v => Math.round(v * 255).toString(16).padStart(2, "0")).join("")
 const unhex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255)
 
+// The first look at a scan's lettering downloads the fonts to compare it with.
+async function scanStyle(p, l) {
+  const slow = setTimeout(() => say("Matching the lettering…", { stay: true }), 300)
+  try { return await call("style", p.i, l.id) } finally { clearTimeout(slow); if ($("toast").innerText.startsWith("Matching")) say("") }
+}
 const edit = guard(async (p, l) => {
   await commit()
-  const style = l.scan ? await call("style", p.i, l.id) : l.style
+  const style = l.scan ? await scanStyle(p, l) : l.style
   show(p, { line: l, text: l.text, at: l.origin, angle: l.angle, style, width: l.width })
 })
 function show(p, spot) {
@@ -328,7 +333,7 @@ pagesBox.addEventListener("pointerdown", async e => {
   const x = (e.clientX - r.left) / zoom + ox, y = (e.clientY - r.top) / zoom + oy
   // New text starts out looking like the nearest line.
   const near = p.data.lines.filter(l => Math.abs(l.angle) < 0.1).map(l => [Math.hypot(Math.max(l.box[0] - x, 0, x - l.box[2]), Math.max(l.box[1] - y, 0, y - l.box[3])), l]).sort((a, b) => a[0] - b[0])[0]?.[1]
-  const s = near ? near.scan ? await call("style", p.i, near.id) : near.style : { family: "sans", size: 12, bold: false, italic: false, color: [0, 0, 0] }
+  const s = near ? near.scan ? await scanStyle(p, near) : near.style : { family: "sans", size: 12, bold: false, italic: false, color: [0, 0, 0] }
   show(p, { text: "", at: [x, y + s.size * 0.3], style: s })
 })
 
@@ -355,6 +360,8 @@ async function read(list) {
       const op = await call("recognised", p.i, lines, scale)
       if (op.lines.length) { found += op.lines.length; changed(Object.assign(op, { lang })); await redraw(p) }
     }
+    const ready = found && list.find(p => p.data?.lines.some(l => l.scan))
+    if (ready) call("style", ready.i, ready.data.lines.find(l => l.scan).id).catch(() => {}) // fetch the fonts before the first click
     if (!stopped) say(found ? "Done. Click any line to edit it. If the letters look wrong, choose the language above and read again." : "No new text was found.")
   } catch (e) {
     say(stopped ? "Stopped. Pages already read can be edited." : e.message)
