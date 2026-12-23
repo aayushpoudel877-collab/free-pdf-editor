@@ -4,6 +4,8 @@
 
 ## Pages
 - [Editor](https://free-pdf-editor-lemon.vercel.app/): open a file and edit it
+- [Add text to a PDF](https://free-pdf-editor-lemon.vercel.app/add-text-to-pdf): To add text to a PDF for free, open it in the editor, choose Add text, click the spot and type. The new text becomes real text in the PDF, so you can select it, search for it and edit it again later.
+- [Edit a scanned PDF or photo](https://free-pdf-editor-lemon.vercel.app/edit-scanned-pdf): To edit a scanned PDF for free, open it in the editor and choose Read this scan. The editor reads the text in the picture, and you can then click a line and change it. JPG and PNG photos are read as soon as you open them.
 - [Nepali OCR](https://free-pdf-editor-lemon.vercel.app/nepali-ocr): reading printed Nepali, with accuracy figures
 - [Source code and test results](https://github.com/aayushpoudel877-collab/free-pdf-editor)
 
