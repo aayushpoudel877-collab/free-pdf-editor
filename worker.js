@@ -37,3 +37,4 @@ onmessage = ({ data: { id, call, args } }) => {
     }
   })
 }
+postMessage({ id: 0 }) // ready

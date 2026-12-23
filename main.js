@@ -2,14 +2,18 @@ const $ = id => document.getElementById(id)
 const el = (tag, props) => Object.assign(document.createElement(tag), props)
 const desk = $("desk"), pagesBox = $("pages")
 let files = null, name = "", pages = [], tool = "edit", zoom = 1, active = null, dirty = false, reading = null
-let ops = [], undone = [] // mirrored here so a crashed engine can be rebuilt
+let opened = false, ops = [], undone = [] // mirrored here so a crashed engine can be rebuilt
 
 // ---- engine and OCR workers ----
 
 function connect(url) {
   let n = 0
   const waiting = new Map(), w = new Worker(url, { type: "module" })
+  // Messages sent while a worker is still loading its libraries are lost, so everything waits for its "ready".
+  let up
+  const ready = new Promise(yes => { up = yes })
   w.onmessage = ({ data: { id, result, error, progress } }) => {
+    if (id === 0) return up()
     const p = waiting.get(id)
     if (!p) return
     if (progress !== undefined) return p.progress?.(progress)
@@ -18,7 +22,7 @@ function connect(url) {
   }
   w.onerror = () => { for (const p of waiting.values()) p.no(new Error("Part of the editor could not load. Reload the page and try again.")); waiting.clear() }
   return {
-    send: (msg, progress, move = []) => new Promise((yes, no) => { waiting.set(++n, { yes, no, progress }); w.postMessage({ id: n, ...msg }, move) }),
+    send: (msg, progress, move = []) => new Promise((yes, no) => { const id = ++n; waiting.set(id, { yes, no, progress }); ready.then(() => w.postMessage({ id, ...msg }, move)) }),
     stop() { w.terminate(); for (const p of waiting.values()) p.no(Object.assign(new Error("Stopped."), { code: "stopped" })) },
   }
 }
@@ -72,7 +76,7 @@ const openFiles = guard(async list => {
   const before = [files, password]
   files = list
   password = undefined
-  say("Opening…", { stay: true })
+  say(opened ? "Opening…" : "Loading the editor. The first time takes a little longer.", { stay: true })
   let info
   try {
     for (;;) {
@@ -92,6 +96,7 @@ const openFiles = guard(async list => {
   name = list[0].name.replace(/\.[^.]+$/, "")
   document.title = `${name} – Free PDF Editor`
   ops = []; undone = []; dirty = info.fresh
+  opened = true
   $("start").hidden = true
   for (const id of ["tools", "view", "scan"]) $(id).hidden = false
   $("save").disabled = false

@@ -17,3 +17,4 @@ onmessage = async ({ data: { id, image, lang } }) => {
     postMessage({ id, error: { message: e.message } })
   }
 }
+postMessage({ id: 0 }) // ready
